@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0BDCE4">
+<title>NOS OPT — оптовый каталог (демо)</title>
+<link rel="icon" href="img/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@1,800;1,900&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <header class="top">
+    <div class="brand">
+      <img class="brand-logo" src="img/avatar.jpg" alt="" width="44" height="44">
+      <div class="brand-text">
+        <span class="brand-name">NOS OPT <span class="demo-tag">демо</span></span>
+        <span class="brand-sub">Мужская одежда оптом</span>
+      </div>
+    </div>
+    <div class="mode" role="tablist" aria-label="Чей экран">
+      <button class="mode-btn is-on" data-mode="buyer" role="tab" aria-selected="true">Покупатель</button>
+      <button class="mode-btn" data-mode="petr" role="tab" aria-selected="false">Пётр <span class="mode-dot" id="petrDot" hidden></span></button>
+    </div>
+  </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Заявки принимаем моментально</span><i></i><span>Ростовка от 4 шт</span><i></i><span>Новинки каждый день</span><i></i><span>Наличие подтверждает менеджер</span><i></i>
+      <span>Заявки принимаем моментально</span><i></i><span>Ростовка от 4 шт</span><i></i><span>Новинки каждый день</span><i></i><span>Наличие подтверждает менеджер</span><i></i>
+    </div>
+  </div>
+
+  <!-- ЭКРАН ПОКУПАТЕЛЯ -->
+  <main id="buyer" class="screen">
+    <h1 class="title">Каталог<br><em>опт</em></h1>
+    <nav class="cats" id="cats" aria-label="Категории"></nav>
+    <section class="grid" id="grid" aria-live="polite"></section>
+    <p class="fineprint">Демо на моделях из канала @nosopt. Цены и ростовки взяты из постов.</p>
+  </main>
+
+  <!-- ЭКРАН ПЕТРА -->
+  <main id="petr" class="screen" hidden>
+    <h1 class="title">Входящие<br><em>заявки</em></h1>
+    <p class="lead">Сюда падает каждая заявка. Уточнили у поставщика — отметили, чего нет. Покупатель сразу получает подтверждённый состав и сумму.</p>
+    <section id="orders"></section>
+  </main>
+
+  <!-- ПАНЕЛЬ КОРЗИНЫ -->
+  <button class="cartbar" id="cartbar" hidden>
+    <span class="cartbar-count" id="cbCount"></span>
+    <span class="cartbar-sum" id="cbSum"></span>
+    <span class="cartbar-go">Заявка <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-6 6 6-6 6"/></svg></span>
+  </button>
+</div>
+
+<!-- ЛИСТ ТОВАРА -->
+<div class="sheet" id="pSheet" aria-hidden="true">
+  <div class="sheet-scrim" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <button class="sheet-x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="gallery" id="pGallery"></div>
+    <div class="dots" id="pDots"></div>
+    <div class="sheet-body">
+      <div class="tags" id="pTags"></div>
+      <h2 class="p-title" id="pTitle"></h2>
+      <dl class="specs" id="pSpecs"></dl>
+      <div class="pack">
+        <div class="pack-head"><span>Ростовка</span><b id="pPackQty"></b></div>
+        <div class="sizes" id="pSizes"></div>
+      </div>
+      <div class="buy">
+        <div class="buy-price"><b id="pPrice"></b><span id="pPackPrice"></span></div>
+        <div class="step" id="pStep"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ЛИСТ ЗАЯВКИ -->
+<div class="sheet" id="cSheet" aria-hidden="true">
+  <div class="sheet-scrim" data-close></div>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+    <button class="sheet-x" data-close aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="sheet-body" id="cBody"></div>
+  </div>
+</div>
+
+<script src="data/products.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
