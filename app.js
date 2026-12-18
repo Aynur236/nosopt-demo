@@ -203,7 +203,13 @@
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button,[data-close]'); if (!t) return;
-    if (t.dataset.cat) { cat = t.dataset.cat; renderCats(); renderGrid(); return; }
+    if (t.dataset.cat) {
+      cat = t.dataset.cat; renderCats(); renderGrid();
+      const nav = $('#cats');
+      if (nav.classList.contains('is-stuck')) window.scrollTo({ top: $('#grid').getBoundingClientRect().top + scrollY - topH() - nav.offsetHeight - 8 });
+      nav.querySelector('.is-on')?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+      return;
+    }
     if (t.dataset.open) { openProduct(+t.dataset.open); return; }
     if (t.hasAttribute('data-inc')) { cart[openId] = Math.min(20, (cart[openId] || 0) + 1); saveCart(); renderStep(); return; }
     if (t.hasAttribute('data-dec')) { cart[openId] = Math.max(0, (cart[openId] || 0) - 1); if (!cart[openId]) delete cart[openId]; saveCart(); renderStep(); return; }
@@ -219,6 +225,13 @@
 
   // Telegram Mini App: если открыто внутри Telegram — растянуть окно
   try { window.Telegram?.WebApp?.ready(); window.Telegram?.WebApp?.expand(); } catch {}
+
+  // липкие категории: высота шапки → CSS-переменная, тень, когда прилипли
+  const topH = () => $('.top').offsetHeight;
+  const syncTop = () => document.documentElement.style.setProperty('--top-h', topH() + 'px');
+  new ResizeObserver(syncTop).observe($('.top')); syncTop();
+  const syncStuck = () => { const n = $('#cats'); n.classList.toggle('is-stuck', mode === 'buyer' && n.getBoundingClientRect().top <= topH() + 0.5 && scrollY > 0); };
+  addEventListener('scroll', syncStuck, { passive: true });
 
   renderCats(); renderGrid(); renderCartbar();
   if (orders.some(o => o.status === 'new')) $('#petrDot').hidden = false;

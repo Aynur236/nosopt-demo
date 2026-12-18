@@ -56,7 +56,8 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .lead{margin:-4px 0 18px;color:var(--mute);font-size:15px;line-height:1.5;max-width:42ch}
 
 /* категории-пилюли */
-.cats{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 16px;padding:0 14px 2px}
+.cats{position:sticky;top:var(--top-h,68px);z-index:15;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -14px 14px;padding:10px 14px;background:var(--paper);border-bottom:2px solid transparent;transition:border-color .2s,box-shadow .2s}
+.cats.is-stuck{border-bottom-color:var(--ink);box-shadow:0 8px 18px -12px rgba(4,54,58,.45)}
 .cats::-webkit-scrollbar{display:none}
 .cat{flex-shrink:0;padding:9px 15px;border-radius:999px;border:1.5px solid var(--ink);font-weight:700;font-size:14px;background:var(--paper);transition:background .2s,color .2s}
 .cat b{font-weight:600;color:var(--mute);margin-left:4px;font-variant-numeric:tabular-nums}
