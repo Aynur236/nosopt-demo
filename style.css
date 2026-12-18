@@ -37,7 +37,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke
 .brand-text{display:flex;flex-direction:column;line-height:1.05;min-width:0}
 .brand-name{font-family:var(--display);font-style:italic;font-weight:900;font-size:20px;letter-spacing:-.01em;color:var(--yellow);-webkit-text-stroke:.6px var(--ink);paint-order:stroke fill;text-shadow:0 2px 0 var(--ink)}
 .brand-sub{font-size:12px;font-weight:600;color:var(--cyan-ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media (max-width:400px){.brand-sub{display:none}.mode-btn{padding:8px 10px}}
+@media (max-width:400px){.brand-sub{display:none}.mode-btn{padding:8px 9px;font-size:13px}.brand-name{white-space:nowrap}.brand-name .demo-tag{display:table;margin:3px 0 0}}
 .mode{display:flex;background:rgba(4,54,58,.14);border-radius:999px;padding:3px;flex-shrink:0}
 .mode-btn{position:relative;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;color:var(--cyan-ink);transition:background .25s var(--ease),color .25s var(--ease)}
 .mode-btn.is-on{background:var(--ink);color:var(--paper)}

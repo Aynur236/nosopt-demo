@@ -117,16 +117,16 @@
         <label class="field"><span>Телефон или ник в Telegram</span><input name="contact" autocomplete="tel" value="${esc(saved.contact)}" placeholder="+7 900 000-00-00 или @nick"></label>
         <label class="field"><span>Комментарий</span><textarea name="comment" placeholder="Город, ТК, пожелания по цветам"></textarea></label>
         <div class="err" id="formErr" hidden></div>
-        <button class="primary dark" type="submit">${ICON.send} Отправить Петру</button>
+        <button class="primary dark" type="submit">${ICON.send} Отправить владельцу</button>
       </form>
-      <p class="note">Наличие у поставщиков меняется, поэтому заявку Пётр подтверждает вручную. Платить пока ничего не нужно.</p>`;
+      <p class="note">Наличие у поставщиков меняется, поэтому заявку владелец подтверждает вручную. Платить пока ничего не нужно.</p>`;
     openSheet('#cSheet');
   }
 
   function submitOrder(form) {
     const f = Object.fromEntries(new FormData(form));
     const err = $('#formErr');
-    if (!f.name.trim()) { err.textContent = 'Напишите имя, чтобы Пётр знал, кому отвечать.'; err.hidden = false; form.name.focus(); return; }
+    if (!f.name.trim()) { err.textContent = 'Напишите имя, чтобы владелец знал, кому отвечать.'; err.hidden = false; form.name.focus(); return; }
     if (f.contact.replace(/\D/g, '').length < 10 && !/^@\w{4,}/.test(f.contact.trim())) { err.textContent = 'Нужен телефон (10–11 цифр) или ник вида @nick.'; err.hidden = false; form.contact.focus(); return; }
     store.set('nos_buyer', { name: f.name.trim(), contact: f.contact.trim() });
     const no = 1040 + orders.length + 1;
@@ -137,13 +137,13 @@
     $('#petrDot').hidden = false;
     $('#cBody').innerHTML = `<div class="done">
       <div class="done-mark">${ICON.check}</div>
-      <h2 class="h2">Заявка №${no}<br>у Петра</h2>
-      <p>Пётр уточнит наличие у поставщиков и пришлёт подтверждённый состав и сумму сюда же.</p>
-      <button class="primary" data-goto="petr">Посмотреть глазами Петра</button>
+      <h2 class="h2">Заявка №${no}<br>у владельца</h2>
+      <p>Владелец уточнит наличие у поставщиков и пришлёт подтверждённый состав и сумму сюда же.</p>
+      <button class="primary" data-goto="petr">Посмотреть глазами владельца</button>
       <button class="ghost" data-close>Вернуться в каталог</button></div>`;
   }
 
-  // ---------- экран Петра ----------
+  // ---------- экран владельца ----------
   function renderOrders() {
     const box = $('#orders');
     if (!orders.length) {
